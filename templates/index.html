@@ -8,43 +8,84 @@
 </head>
 <body>
 <main>
-  <header><span class="bean" aria-hidden="true"></span>{{ company }}</header>
+  <header><span class="bean" aria-hidden="true"></span>{{ company }}<span class="currency">USD</span></header>
   <h1>Income statement</h1>
   <form method="get">
     <label>Start date<input type="date" name="start" required value="{{ start }}"></label>
     <label>End date<input type="date" name="end" required value="{{ end }}"></label>
     <button>Apply dates</button>
   </form>
+  <nav aria-label="Quick dates">
+    {% for label, a, b in [('Q1 2026','01-01','03-31'),('January','01-01','01-31'),('February','02-01','02-28'),('March','03-01','03-31')] %}
+    <a href="/?start=2026-{{ a }}&amp;end=2026-{{ b }}" {% if start == '2026-' ~ a and end == '2026-' ~ b %}aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
   {% if error %}
     <p role="alert">{{ error }}</p>
   {% else %}
   <section class="summary">
-    <div class="period">{{ period }} · {{ r.currency }}</div>
+    <div class="period">{{ period }}</div>
     <h2>{{ 'Net loss' if r.net_income < 0 else 'Net profit' if r.net_income > 0 else 'Net income' }}</h2>
     <strong>{{ r.net_income|abs|money }}</strong>
     <p>{% if not r.has_activity %}No posted revenue or expenses in this period.
+    {% elif r.net_income > 0 and r.sections.operating_expenses.subtotal < 0 %}Operating credits reduced costs by more than the business spent on operations.
+    {% elif r.gross_profit > 0 and r.operating_income < 0 %}After product costs, {{ r.gross_profit|money }} remained to cover {{ r.sections.operating_expenses.subtotal|money }} in operating expenses.
     {% elif r.net_income < 0 %}Expenses exceeded income by {{ r.net_income|abs|money }}.
-    {% elif r.net_income > 0 and r.sections.operating_expenses.subtotal < 0 %}Operating credits exceeded operating costs. The net effect is included in profit.
     {% elif r.net_income > 0 %}Income exceeded expenses by {{ r.net_income|money }}.
     {% else %}Income and expenses balanced exactly.{% endif %}</p>
   </section>
+  {% macro graph(title, description, data, kind) %}
+  <figure class="{{ kind }}">
+    <figcaption>{{ title }}</figcaption>
+    <p>{{ description }}</p>
+    {% for name, value, left, width in data.bars %}
+      <div class="bar">
+        <span>{{ name }}</span><b>{{ value|money }}</b>
+        <div class="track" aria-hidden="true" style="--zero:{{ data.origin }}%">
+          <i class="{{ 'negative' if value < 0 else 'positive' }}" style="left:{{ left }}%;width:{{ width }}%"></i>
+        </div>
+      </div>
+    {% endfor %}
+  </figure>
+  {% endmacro %}
+  {% if r.has_activity %}
+  <div class="charts">
+    {{ graph('From sales to profit', 'Each step shows what remains after costs or other income. Losses extend left of zero.', profit, 'profit') }}
+    {{ graph('Operating expenses', 'What it cost to run the business, after credits. Direct product costs are separate.', costs, 'costs') }}
+  </div>
+  {% endif %}
   {% macro section(key, title, help) %}
     {% set group = r.sections[key] %}
     <tbody>
       <tr><th colspan="2" class="heading" scope="rowgroup">{{ title }}<small>{{ help }}</small></th></tr>
       {% for row in group.accounts %}
-      <tr><th scope="row"><span class="number">{{ row.number }}</span>{{ row.name }}</th>
-          <td>{{ row.amount|money }}</td></tr>
+      <tr><td colspan="2" class="account">
+        <details id="account-{{ row.number }}">
+          <summary><span class="number">{{ row.number }}</span><span>{{ row.name }}</span><span data-amount>{{ row.amount|money }}</span></summary>
+          <div class="ledger">
+            {% for item in row.postings %}
+            <div class="posting">
+              <span><small>{{ item.date }} · {{ item.entry_id }}</small>{{ item.memo or 'Journal entry' }}</span>
+              <b>{{ item.amount|money }}</b>
+            </div>
+            {% else %}<p>No posted entries for this account in the selected period.</p>{% endfor %}
+            {% if row.postings %}
+            <div class="posting"><strong>Account total</strong><strong>{{ row.amount|money }}</strong></div>
+            <small>Each line shows its effect on {{ 'expenses' if key in ['cogs','operating_expenses'] else 'income' }}. Parentheses mean a reduction.</small>
+            {% endif %}
+          </div>
+        </details>
+      </td></tr>
       {% endfor %}
-      <tr class="total"><th scope="row">Total {{ title|lower }}</th><td>{{ group.subtotal|money }}</td></tr>
+      <tr class="total"><th scope="row">Total {{ title|lower }}</th><td data-amount>{{ group.subtotal|money }}</td></tr>
     </tbody>
   {% endmacro %}
   {% macro result(title, value, explanation) %}
     <tbody><tr class="result"><th scope="row">{{ title }}<small>{{ explanation }}</small></th>
-      <td>{{ value|money }}</td></tr></tbody>
+      <td data-amount>{{ value|money }}</td></tr></tbody>
   {% endmacro %}
   <table>
-    <caption>Statement details <span>{{ r.currency }}</span></caption>
+    <caption>Statement details<small>Open any account to see its transactions. Parentheses mean negative amounts.</small></caption>
     {{ section('revenue', 'Revenue', 'Sales earned after returns and discounts.') }}
     {{ section('cogs', 'Cost of goods sold', 'Direct costs of the products sold.') }}
     {{ result('Gross profit', r.gross_profit, 'Revenue less direct product costs.') }}
@@ -53,7 +94,7 @@
     {{ section('other_income', 'Other income', 'Earnings outside normal sales, such as interest.') }}
     {{ result('Net income', r.net_income, 'Operating income plus other income.') }}
   </table>
-  <footer>Parentheses indicate negative amounts. <a href="{{ '/income-statement?start=' ~ start ~ '&end=' ~ end }}">View JSON</a></footer>
+  <footer>Posted entries only · {{ r.currency }} <a href="/income-statement?start={{ start }}&amp;end={{ end }}">View JSON</a></footer>
   {% endif %}
 </main>
 </body>

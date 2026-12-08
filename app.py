@@ -5,7 +5,7 @@ from datetime import date
 from flask import Flask, jsonify, render_template, request
 
 from ledger import load_ledger
-from statement import calculate
+from statement import ZERO, calculate
 
 app = Flask(__name__)
 app.json.sort_keys = False
@@ -15,6 +15,18 @@ ledger = load_ledger()
 @app.template_filter()
 def money(value):
     return f"(${abs(value):,.2f})" if value < 0 else f"${value:,.2f}"
+
+
+def chart(items):
+    """Position signed bars around a shared zero. Only screen coordinates are rounded."""
+    low = min([ZERO] + [value for _, value in items])
+    high = max([ZERO] + [value for _, value in items])
+    span = high - low or 1
+    origin = -low * 100 / span
+    return dict(origin=origin, bars=[
+        (name, value, origin + min(value, ZERO) * 100 / span, abs(value) * 100 / span)
+        for name, value in items
+    ])
 
 
 def calendar_day(value):
@@ -44,5 +56,12 @@ def report():
                                company=ledger.company), 400
     if api:
         return jsonify(asdict(result))
+    sections = result.sections
+    profit = chart([("Revenue", sections["revenue"].subtotal),
+                    ("Gross profit", result.gross_profit),
+                    ("Operating income", result.operating_income),
+                    ("Net income", result.net_income)])
+    costs = chart([(row.name, row.amount) for row in sections["operating_expenses"].accounts])
     return render_template("index.html", start=start, end=end, company=result.company,
+                           profit=profit, costs=costs,
                            period=f"{first:%b %-d, %Y} – {last:%b %-d, %Y}", r=result)

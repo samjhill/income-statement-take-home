@@ -17,10 +17,19 @@ SECTION = {
 
 
 @dataclass(frozen=True)
+class Posting:
+    date: str
+    entry_id: str
+    memo: str
+    amount: Decimal
+
+
+@dataclass(frozen=True)
 class Row:
     number: str
     name: str
     amount: Decimal
+    postings: tuple[Posting, ...]
 
 
 @dataclass(frozen=True)
@@ -44,7 +53,7 @@ class Statement:
 
 def aggregate(ledger: Ledger, start: date, end: date):
     """A missing key means no posted activity. A zero can also mean offsetting lines."""
-    amounts = {}
+    activity = {}
     for entry in ledger.entries:
         if entry.status != "posted" or not start <= entry.date <= end:
             continue
@@ -55,8 +64,9 @@ def aggregate(ledger: Ledger, start: date, end: date):
             # A discount is already a debit to revenue. Never negate it twice.
             delta = (line.credit - line.debit if account.type == "revenue"
                      else line.debit - line.credit)
-            amounts[line.account] = amounts.get(line.account, ZERO) + delta
-    return amounts
+            posting = Posting(entry.date.isoformat(), entry.id, entry.memo, delta)
+            activity.setdefault(line.account, []).append(posting)
+    return activity
 
 
 def calculate(ledger: Ledger, start: date, end: date) -> Statement:
@@ -68,12 +78,14 @@ def calculate(ledger: Ledger, start: date, end: date) -> Statement:
         lines = [line for entry in ledger.entries for line in entry.lines]
         largest = max((max(line.credit, line.debit).adjusted() for line in lines), default=0)
         ctx.prec = max(ctx.prec, largest + 3 + len(str(len(lines))))
-        amounts = aggregate(ledger, start, end)
+        activity = aggregate(ledger, start, end)
         groups = {key: [] for key in dict.fromkeys(SECTION.values())}
         for number, account in sorted(ledger.accounts.items()):
             if account.subtype == "balance_sheet":
                 continue
-            row = Row(number, account.name, amounts.get(number, ZERO))
+            postings = sorted(activity.get(number, ()), key=lambda p: (p.date, p.entry_id))
+            amount = sum((p.amount for p in postings), ZERO)
+            row = Row(number, account.name, amount, tuple(postings))
             groups[SECTION[account.subtype]].append(row)
 
         sections = {key: Section(tuple(rows), sum((r.amount for r in rows), ZERO))
@@ -82,4 +94,4 @@ def calculate(ledger: Ledger, start: date, end: date) -> Statement:
         operating = gross - sections["operating_expenses"].subtotal
         net = operating + sections["other_income"].subtotal
         return Statement(ledger.company, ledger.currency, start.isoformat(), end.isoformat(),
-                         bool(amounts), sections, gross, operating, net)
+                         bool(activity), sections, gross, operating, net)

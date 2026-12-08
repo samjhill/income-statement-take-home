@@ -28,7 +28,7 @@ def test_page_matches_api(client, query, expected, label):
         if key != "revenue":
             values.append(data[{"cogs": "gross_profit", "operating_expenses": "operating_income",
                                 "other_income": "net_income"}[key]])
-    cells = re.findall(r"<td>(.*?)</td>", page)
+    cells = re.findall(r"data-amount>([^<]+)<", page)
     assert [v.replace("$", "").replace(",", "").replace("(", "-").rstrip(")") for v in cells] == values
     assert all(re.fullmatch(r"-?\d+\.\d{2}", v) for v in values)
 
@@ -45,3 +45,28 @@ def test_bad_dates(client, query):
 def test_default_period_is_page_only(client):
     assert client.get("/income-statement").status_code == 400
     assert b"($44,480.14)" in client.get("/").data
+
+
+def test_chart_scale_handles_zero_and_credit():
+    from decimal import Decimal
+    from app import chart
+
+    zero = chart([("Software", Decimal("0.00"))])
+    assert zero["origin"] == zero["bars"][0][3] == 0
+    mixed = chart([("Credit", Decimal("-100.00")), ("Cost", Decimal("300.00"))])
+    assert mixed["origin"] == 25
+    assert mixed["bars"][0][2:] == (0, 25)
+    assert mixed["bars"][1][2:] == (25, 75)
+
+
+def test_drill_down_and_charts(client):
+    page = client.get("/").get_data(as_text=True)
+    assert page.count("<details ") == 9
+    assert page.count("<figure ") == 2
+    assert "JE-009" not in page and "JE-019" not in page
+    software = page.split('id="account-6200"')[1].split("</details>")[0]
+    assert "JE-018" in software and "JE-020" in software
+    assert "$1,199.97" in software and "($100.00)" in software
+    assert "$1,099.97" in software
+    empty = client.get("/?start=2026-05-01&end=2026-05-02").get_data(as_text=True)
+    assert "<figure " not in empty and empty.count("No posted entries") == 9

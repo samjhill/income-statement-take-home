@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 225" fill="none">
+  <defs>
+    <linearGradient id="fade"><stop stop-color="#123f37"/><stop offset=".6" stop-color="#123f37" stop-opacity="0"/></linearGradient>
+    <path id="ridge" d="M0 181Q78 112 143 145T264 140T400 82"/>
+    <path id="field" d="M40 230Q179 109 393 210"/>
+  </defs>
+  <circle cx="277" cy="83" r="40" fill="#efb77e"/>
+  <path fill="#377667" d="M0 179L103 97 139 115 191 65 218 91 239 82 276 114 335 71 361 83 390 55V225H0Z"/>
+  <path fill="#21594e" d="M0 185Q80 112 143 145T264 140T400 82V225H0Z"/>
+  <g stroke="#82ab8d" opacity=".65">
+    <use href="#ridge"/><use href="#ridge" y="7"/><use href="#ridge" y="15"/><use href="#ridge" y="24"/><use href="#ridge" y="34"/><use href="#ridge" y="45"/><use href="#ridge" y="57"/><use href="#ridge" y="70"/>
+  </g>
+  <path fill="#123f37" d="M40 230Q179 109 393 210V230Z"/>
+  <g stroke="#88ad91"><use href="#field"/><use href="#field" y="8"/><use href="#field" y="18"/><use href="#field" y="30"/><use href="#field" y="44"/></g>
+  <path stroke="#c3dcca" stroke-width="1.6" d="M165 42q7-2 11 5 3-8 11-8m-35 19q5-2 8 3 3-5 7-6"/>
+  <path fill="url(#fade)" d="M0 0H390V225H0Z"/>
+</svg>

@@ -57,6 +57,8 @@ def test_every_distinct_window_against_raw_journal():
                 section = result.sections[key]
                 expected = [(n, sign * activity[n]) for n in numbers]
                 assert [(r.number, r.amount) for r in section.accounts] == expected, (start, end, key)
+                for row in section.accounts:
+                    check_postings(row, start, end, sign)
                 totals[key] = sum(value for _, value in expected)
                 assert section.subtotal == totals[key]
             assert result.gross_profit == net + totals["operating_expenses"] - totals["other_income"]
@@ -72,3 +74,17 @@ def test_empty_reversed_and_unsorted():
     dates = list(map(date.fromisoformat, PERIODS["Q1"]))
     shuffled = replace(LEDGER, entries=tuple(reversed(LEDGER.entries)))
     assert calculate(shuffled, *dates) == calculate(LEDGER, *dates)
+
+
+def check_postings(row, start, end, sign):
+    """Trace each disclosure to raw lines without using the engine's filters."""
+    expected = []
+    for entry in RAW["journal_entries"]:
+        if entry["status"] == "posted" and start <= entry["date"] <= end:
+            for line in entry["lines"]:
+                if line["account"] == row.number:
+                    amount = sign * (Decimal(line["credit"]) - Decimal(line["debit"]))
+                    expected.append((entry["date"], entry["id"], entry["memo"], amount))
+    actual = [(p.date, p.entry_id, p.memo, p.amount) for p in row.postings]
+    assert actual == sorted(expected, key=lambda item: item[:2])
+    assert sum(p.amount for p in row.postings) == row.amount
