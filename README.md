@@ -1,5 +1,6 @@
 # Northwind Coffee Roasters · Income statement
 
+[Submission notes and Q1 result](NOTES.md)
 One Flask process serves the page and JSON API. Both call the same [income statement engine](statement.py). See the [interview walkthrough](docs/ENGINE.md) for a guided demo.
 
 For the demo, start with [reading the charts and tracing transactions](docs/REPORT.md). Click any account row to see the journal lines behind its total.
