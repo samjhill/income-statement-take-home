@@ -1,0 +1,35 @@
+* {box-sizing:border-box}
+body {margin:0;background:#faf9f5;color:#183c35;font:16px/1.45 system-ui,sans-serif}
+main {width:min(760px,92%);margin:3rem auto}
+header,.period,caption span {font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650}
+header {display:flex;align-items:center;gap:.7rem}
+.bean {width:19px;height:25px;border-radius:50%;background:linear-gradient(95deg,#a55430 45%,transparent 46% 53%,#a55430 54%);transform:rotate(35deg)}
+h1,caption,.heading,.summary strong {font-family:Georgia,serif;font-weight:400}
+h1 {font-size:clamp(2rem,6vw,3.5rem);letter-spacing:-.04em;margin:1rem 0}
+form {display:flex;align-items:end;flex-wrap:wrap;gap:.8rem}
+label {flex:1;min-width:142px;font-size:.82rem;font-weight:600}
+input,button {display:block;border:1px solid #bac6be;border-radius:7px;padding:0 .75rem;height:44px;font:inherit;font-size:.94rem;color:inherit}
+input {background:white;width:100%;margin-top:.3rem}
+button {background:#184c42;color:white;border:0;cursor:pointer;font-weight:600;padding:0 1.25rem}
+button:hover {background:#24685c}
+.summary {margin:1.6rem 0 2rem;padding:1.5rem 1.75rem;border-radius:14px;background:#123f37;color:white}
+.period {color:#c2e4d6;letter-spacing:.05em}
+h2 {font-size:1rem;font-weight:500;margin:1.15rem 0 0}
+.summary strong {font-size:clamp(2.4rem,7vw,3.5rem);letter-spacing:-.025em;line-height:1.2}
+p {margin:.4rem 0 0}
+[role=alert] {color:#9a3426}
+table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption {text-align:left;font-size:1.65rem;border-bottom:2px solid;padding-bottom:.6rem}
+caption span {float:right;margin-top:.7rem}
+th,td {padding:.52rem .6rem;border-bottom:1px solid #dce2da}
+th {text-align:left;font-weight:400}
+td {text-align:right;white-space:nowrap}
+.heading {font-size:1.35rem;padding-top:1.35rem}
+small {display:block;font:400 .85rem/1.45 system-ui;color:#50655e}
+.number {font-size:.78rem;margin-right:1rem;color:#556962}
+.total>* {font-weight:600}
+.result>* {background:#e4eee7;font-weight:700;padding-block:1rem}
+tbody:last-child .result>* {border-bottom:3px double #183c35}
+footer {display:flex;justify-content:space-between;font-size:.8rem;padding-top:1rem;gap:1rem}
+a {color:inherit;white-space:nowrap}
+@media(max-width:520px){main{margin:1.5rem auto}button{width:100%}th,td{padding-inline:.25rem}table{font-size:.89rem}.number{display:block}.summary{padding:1.15rem}label{min-width:128px}input{padding:0 .3rem}}
