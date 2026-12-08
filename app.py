@@ -1,4 +1,6 @@
 """HTML and JSON adapters for the same income statement."""
+import json
+from pathlib import Path
 from dataclasses import asdict
 from datetime import date
 
@@ -10,6 +12,14 @@ from statement import ZERO, calculate
 app = Flask(__name__)
 app.json.sort_keys = False
 ledger = load_ledger()
+scripts = json.loads((Path(app.root_path) / "video/scripts.json").read_text())
+# Static briefings only cover reviewed periods. Never imply a custom-range recap.
+BRIEFINGS = {
+    ("2026-01-01", "2026-01-31"): "January",
+    ("2026-02-01", "2026-02-28"): "February",
+    ("2026-03-01", "2026-03-31"): "March",
+    ("2026-01-01", "2026-03-31"): "March",
+}
 
 
 @app.template_filter()
@@ -62,6 +72,8 @@ def report():
                     ("Operating income", result.operating_income),
                     ("Net income", result.net_income)])
     costs = chart([(row.name, row.amount) for row in sections["operating_expenses"].accounts])
+    month = BRIEFINGS.get((start, end))
     return render_template("index.html", start=start, end=end, company=result.company,
+                           month=month, scenes=scripts.get(month),
                            profit=profit, costs=costs,
                            period=f"{first:%b %-d, %Y} – {last:%b %-d, %Y}", r=result)

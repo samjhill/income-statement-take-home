@@ -1,0 +1,20 @@
+{
+  "January": [
+    ["January at a glance", "$21,529.65 loss", "Revenue of $13,450.75", "We lost about twenty-one thousand five hundred dollars in January. Two expenses stand out."],
+    ["Three months of rent", "$9,000.00", "The full quarter’s rent was recorded in January.", "January includes all three months of rent. That makes this month look especially expensive."],
+    ["The bigger challenge", "$8,470.45", "Left after product costs, against $18,500 in salaries.", "Even without rent, the money left after product costs covered less than half of salaries."],
+    ["A February priority", "Follow up on leads", "Track orders from the $2,500.10 Coffee Expo booth.", "In February, I’d follow up on any leads from the coffee expo. Track how much each order earns after product costs before booking another booth."]
+  ],
+  "February": [
+    ["February at a glance", "$13,230.25 loss", "January’s loss was $21,529.65.", "February’s loss shrank to about thirteen thousand two hundred dollars. But sales actually fell."],
+    ["Why the loss shrank", "$9,000.00", "Quarterly rent was recorded in January.", "January carried the whole quarter’s rent. That explains why the bottom line improved even as sales slowed."],
+    ["A closer look at sales", "$8,549.75", "Revenue after a $650.25 return", "We earned about eighty-five hundred dollars in revenue after a six hundred and fifty dollar return from Blue Door Cafe."],
+    ["A March priority", "Win the next order", "Ask what went wrong and track repeat sales.", "In March, I’d call Blue Door, find out why the order came back, and offer a replacement if it makes sense. Then check whether they reorder."]
+  ],
+  "March": [
+    ["March at a glance", "$9,720.24 loss", "The loss narrowed by $3,510.01 from February.", "March was our best month this quarter. We cut the loss by about thirty-five hundred dollars, but we’re still losing money."],
+    ["Sales picked up", "$15,850.00", "Revenue rose from $8,549.75 in February.", "Revenue nearly doubled from February. After the cost of the coffee we sold, we had just under ten thousand dollars left."],
+    ["Why we fell short", "$9,837.55", "Left after product costs, against $18,500 in salaries.", "That covered just over half of salaries. So even a strong sales month left a real gap."],
+    ["An April priority", "Test repeat orders", "Measure what each order earns after discounts and costs.", "In April, I’d ask our largest buyers to commit to repeat orders. Before offering a discount, check how much we’d earn on each shipment after product costs."]
+  ]
+}

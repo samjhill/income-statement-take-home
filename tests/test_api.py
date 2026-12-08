@@ -70,3 +70,22 @@ def test_drill_down_and_charts(client):
     assert "$1,099.97" in software
     empty = client.get("/?start=2026-05-01&end=2026-05-02").get_data(as_text=True)
     assert "<figure " not in empty and empty.count("No posted entries") == 9
+
+
+@pytest.mark.parametrize("start,end,month", [
+    ("01-01", "01-31", "january"), ("02-01", "02-28", "february"),
+    ("03-01", "03-31", "march"), ("01-01", "03-31", "march"),
+])
+def test_briefing_matches_reviewed_period(client, start, end, month):
+    html = client.get(f"/?start=2026-{start}&end=2026-{end}").get_data(as_text=True)
+    assert f"{month.title()} 2026 in review" in html
+    assert "Read transcript" in html and "autoplay" not in html
+    path = f"/static/briefings/{month}"
+    for ext in (".vtt", ".jpg", ".mp4"):
+        assert path + ext in html
+        assert client.head(path + ext).status_code == 200
+    assert client.get(path + ".mp4", headers={"Range": "bytes=0-99"}).status_code == 206
+
+
+def test_custom_range_has_no_unrelated_recap(client):
+    assert b"<video" not in client.get("/?start=2026-03-01&end=2026-03-20").data

@@ -74,3 +74,11 @@ a {color:inherit;white-space:nowrap}
   summary:before,summary [data-amount]{grid-row:1/3}summary [data-amount]{grid-column:3}
   .number{grid-column:2}.ledger{padding:.2rem .6rem .9rem}.posting{font-size:.82rem;gap:.55rem}
 }
+.briefing {display:grid;grid-template-columns:40% 1fr;align-items:start;gap:1.3rem;margin-top:1rem;
+  border:1px solid var(--line);border-radius:14px;background:white;padding:1rem}
+.briefing video {width:100%;aspect-ratio:16/9;border-radius:9px;background:#103e36}
+.briefing small {font-size:.7rem;font-weight:650;letter-spacing:.09em;margin-top:.25rem}
+.briefing h2 {font:normal 1.55rem Georgia,serif;margin:.4rem 0}
+.briefing p,.briefing a {font-size:.9rem;color:var(--sub);margin:.45rem 0}
+.briefing summary {padding:.45rem .2rem;font-size:.86rem;font-weight:600}
+@media(max-width:700px){.briefing {grid-template-columns:1fr;gap:.6rem}}

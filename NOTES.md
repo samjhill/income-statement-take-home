@@ -11,12 +11,12 @@
 
 ## How I checked the result
 
-All **57 tests passed** in a clean environment. The source matched Campfire’s JSON byte for byte. All 25 entries balanced. Of 20 posted Q1 entries, two affected only balance-sheet accounts.
+All **62 tests passed**. The source matched Campfire’s JSON byte for byte. All 25 entries balanced. Of 20 posted Q1 entries, two affected only balance-sheet accounts.
 
 A separate audit sums credits less debits on raw income and expense lines. It agrees with the three monthly losses of $21,529.65, $13,230.25 and $9,720.24. Tests compare all nine accounts and their postings across 153 distinct date windows. A January 1 test catches rent spread across months, an error the quarterly total would miss.
 
 ## AI use and next step
 
-I used OpenAI Codex for design, implementation, tests, reconciliation and documentation. Its first chart scale mixed a float with Decimal when every bar was zero. The empty-period and March 2 page tests caught the crash. Using Decimal zero fixed it, and a regression test covers the scale.
+I used OpenAI Codex for design, implementation, tests, reconciliation, documentation and monthly video scripts. Microsoft Ava narrates the briefings. The first chart scale Codex wrote mixed a float with Decimal when every bar was zero. The empty-period and March 2 page tests caught the crash. Using Decimal zero fixed it, and a regression test covers the scale.
 
 With more time, I’d add a browser test that changes periods, expands Software and verifies the vendor credit against the displayed total.

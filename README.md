@@ -1,5 +1,6 @@
 # Northwind Coffee Roasters · Income statement
 
+[Generate the monthly CEO videos](video/README.md) · Prebuilt videos play locally without additional setup.
 [Submission notes and Q1 result](NOTES.md)
 One Flask process serves the page and JSON API. Both call the same [income statement engine](statement.py). See the [interview walkthrough](docs/ENGINE.md) for a guided demo.
 
