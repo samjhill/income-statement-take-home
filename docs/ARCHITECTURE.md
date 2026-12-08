@@ -71,7 +71,7 @@ JE-016 balances because $14,850 plus $150 equals $15,000. Only sales and the dis
 - **API** — `GET /income-statement?start=YYYY-MM-DD&end=YYYY-MM-DD` requires both dates. Missing, impossible, malformed or reversed dates return 400 with an actionable message. A valid empty period returns 200 with zero totals.
 - **Response** — Include company, currency, inclusive dates, ordered sections, account numbers and names, signed amounts, subtotals and the three derived results. Serialize amounts as two-place decimal strings without currency symbols. Keep every income-statement account in account-number order, including zero activity, so periods are comparable.
 - **Page hierarchy** — Show period, currency and profit or loss first. Explain the arithmetic in a sentence, then show the full statement with right-aligned values and parentheses for negatives. Define unfamiliar terms inline. For an empty period, distinguish no activity from activity that nets to zero.
-- **Optional visual** — If time permits, illustrate the steps from revenue to net income with labeled bars sharing a zero baseline. Use the same statement values and keep the exact table available. A chart must handle a loss or a negative expense.
+- **Visual report** — [Two signed bar charts and expandable account rows](REPORT.md) show profit stages, operating expenses and the underlying postings. Each row is calculated directly from its disclosure lines.
 
 ## Walkthrough 3 · Prove the result independently
 
