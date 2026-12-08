@@ -55,15 +55,15 @@ Entry 016 appears twice because it has separate sales and discount lines. Its $1
 
 ## 4. Challenge the result
 
-[reconcile.py](../reconcile.py) validates the source, then reads the original strings directly. It bypasses parsed models, statement sections and any future reporting helpers. The [benchmark tests](../tests/test_reconcile.py) compare the output with fixed hand calculations.
+[reconcile.py](../reconcile.py) validates the source, then reads the original strings directly. It bypasses parsed models, statement sections and reporting helpers. The [benchmark tests](../tests/test_reconcile.py) compare the output with fixed hand calculations.
 
 | Check | What it catches | What can slip through |
 | --- | --- | --- |
-| Sum credits less debits on revenue and expense lines | A future statement engine reversing a refund or subtracting a discount twice | A wrong section that leaves net income unchanged |
+| Sum credits less debits on revenue and expense lines | The statement engine reversing a refund or subtracting a discount twice | A wrong section that leaves net income unchanged |
 | Sum debits less credits on all remaining lines | An omitted counterpart or a sign error on one side | Both sides use the same selected entries. Balanced entries guarantee agreement when partitioned consistently. |
 | Add the monthly losses of $21,529.65, $13,230.25 and $9,720.24 | Gaps or overlaps when splitting the quarter | A systematic exclusion in every period |
 | Check individual months, accounts, entry counts and selected days against hand calculations | Wrong dates, statuses or compensating errors hidden by a correct quarter | Missing real-world transactions absent from the supplied source |
 
 **Interview example.** If we spread the $9,000 rent evenly, Q1 would still match. January would show $6,000 too little expense. January 1 alone must produce a $9,000 loss. This is why the tests assert specific days as well as the quarter.
 
-**Scope of the evidence.** These checks establish consistency with the supplied ledger and the documented assumptions. They cannot certify completeness or business accuracy. Once the report exists, compare its account rows, section subtotals, API and displayed values with these benchmarks. Keep the audit independent of that implementation.
+**Scope of the evidence.** These checks establish consistency with the supplied ledger and the documented assumptions. They cannot certify completeness or business accuracy. The [engine walkthrough](ENGINE.md) explains how the automated checks compare each report with these benchmarks and verify HTML against JSON.

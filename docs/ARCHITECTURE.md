@@ -1,6 +1,6 @@
 # Income statement architecture
 
-**Implementation status.** The ledger loader and [independent audit](VERIFICATION.md) are implemented and tested. The reporting engine, routes and page below are planned. The monthly net results and Q1 account contributions have been checked against the original journal lines.
+**Implementation status.** The ledger loader and [independent audit](VERIFICATION.md) are implemented and tested. The [reporting engine, routes and page](ENGINE.md) share one calculation. The monthly net results and Q1 account contributions have been checked against the original journal lines.
 
 [Product principles](../SOUL.md) · [Engineering workflow](../AGENTS.md) · [Claude guidance](../CLAUDE.md)
 
@@ -24,7 +24,7 @@ flowchart TD
 
 The two Flask routes call the same Python function directly. A server-rendered page needs no second HTTP request. A static ledger fits in memory, so a database adds setup without helping this exercise. The calculation accepts data and dates, with no dependency on Flask, files or HTML. This also gives the interviewer a small unit to extend during pairing.
 
-| Proposed boundary | Responsibility |
+| Boundary | Responsibility |
 | --- | --- |
 | ledger.py | Parse date-only values and Decimal amounts from strings. Build an account lookup keyed by the original account number string. |
 | models.py | Represent accounts, journal lines, entries, account activity, sections and the statement as dataclasses. |
