@@ -1,6 +1,6 @@
 # Income statement architecture
 
-**Design stage.** This is the proposed implementation. The examples below are hand calculations from the [supplied ledger](https://github.com/Campfire-eng/income-statement-take-home#the-data), pending automated verification. No application or test suite exists yet.
+**Implementation status.** The ledger loader and [independent audit](VERIFICATION.md) are implemented and tested. The reporting engine, routes and page below are planned. The monthly net results and Q1 account contributions have been checked against the original journal lines.
 
 [Product principles](../SOUL.md) · [Engineering workflow](../AGENTS.md) · [Claude guidance](../CLAUDE.md)
 
