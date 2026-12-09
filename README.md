@@ -1,11 +1,16 @@
 # Northwind Coffee Roasters · Income statement
 
+**[Try the live demo](https://northwind-coffee-report.vercel.app/)** — No sign-in or setup required. Change the dates or open an account to see the transactions behind its total.
+
 [Download the 4:44 walkthrough and captions](https://github.com/samjhill/income-statement-take-home/releases/tag/v1.0.0)
+
 [Generate the monthly CEO videos](video/README.md) · Prebuilt videos play locally without additional setup.
+
 [Submission notes and Q1 result](NOTES.md)
+
 One Flask process serves the page and JSON API. Both call the same [income statement engine](statement.py). See the [interview walkthrough](docs/ENGINE.md) for a guided demo.
 
-For the demo, start with [reading the charts and tracing transactions](docs/REPORT.md). Click any account row to see the journal lines behind its total.
+For the demo, start with [reading the charts and tracing transactions](docs/REPORT.md).
 
 ## Run the app and reproduce the audit
 
